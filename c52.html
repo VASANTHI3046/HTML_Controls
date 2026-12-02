@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control Matching Test Page</title>
+<style>
+body{font-family:Arial,sans-serif;margin:16px;background:#fafafa;color:#222}
+h1{font-size:20px;margin:0 0 8px}
+#banner{background:#e6f4ea;border:1px solid #2e7d32;padding:8px 12px;margin-bottom:12px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+section{background:#fff;border:1px solid #ccc;padding:10px 12px;border-radius:6px}
+section h2{font-size:14px;margin:0 0 8px}
+button{margin:4px 6px 4px 0;padding:6px 12px;font-size:14px;cursor:pointer}
+.badge{background:#c62828;color:#fff;border-radius:10px;padding:0 6px;margin-left:6px;font-size:12px}
+.canvasbtn{display:inline-block;border:1px solid #555;cursor:pointer;margin-top:4px}
+a{margin-right:10px}
+.note{font-size:12px;color:#555;margin:4px 0 0}
+</style></head><body>
+<h1>Control Matching Test Page</h1>
+<div id="banner">Last clicked: none | Total clicks: 0</div>
+<div class="grid">
+
+<section id="s1"><h2>Group A: labels with symbols and counts</h2>
+<button onclick="hit('+ New')">+ New</button>
+<button id="q" onclick="qclick()">Questions 0</button>
+<button onclick="hit('Alerts 3')">🔔 Alerts<span class="badge">3</span></button>
+<button onclick="hit('Inbox (12)')">Inbox (12)</button>
+<button onclick="hit('→ Next')">→ Next</button>
+<a href="#" onclick="hit('Reports 5');return false">Reports 5</a>
+</section>
+
+<section id="s2"><h2>Group B: longer labels</h2>
+<button onclick="hit('Save as draft')">Save as draft</button>
+<button onclick="hit('Delete account')">Delete account</button>
+<button onclick="hit('Reset password')">Reset password</button>
+<button onclick="hit('Export data')">Export data</button>
+</section>
+
+<section id="s3"><h2>Group C: visible and hidden copies</h2>
+<button onclick="hit('Archive (visible)')">Archive</button>
+<button style="display:none" onclick="hit('Archive (hidden)')">Archive</button>
+<button onclick="hit('Edit (first)')">Edit</button>
+<button onclick="hit('Edit (second)')">Edit</button>
+<p class="note">Two visible Edit buttons.</p>
+</section>
+
+<section id="s4"><h2>Group D: text that is not a control</h2>
+<h3>Frequently asked</h3>
+<p>Plain paragraph text: Welcome offer.</p>
+</section>
+
+<section id="s5"><h2>Group E: control drawn as a picture</h2>
+<div class="canvasbtn" onclick="hit('Surprise me (canvas)')"><canvas id="cv" width="160" height="40"></canvas></div>
+<p class="note">No text or accessible name in the page code.</p>
+</section>
+
+</div>
+<script>
+var total=0,qn=0;
+function hit(l){total++;document.getElementById('banner').textContent='Last clicked: '+l+' | Total clicks: '+total;}
+function qclick(){qn++;hit('Questions '+(qn-1));document.getElementById('q').textContent='Questions '+qn;}
+var c=document.getElementById('cv').getContext('2d');c.fillStyle='#fff3cd';c.fillRect(0,0,160,40);c.fillStyle='#000';c.font='bold 16px Arial';c.fillText('Surprise me',30,26);
+</script></body></html>
