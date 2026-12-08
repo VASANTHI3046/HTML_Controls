@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C5.3 test page</title>
+<style>
+ body{font-family:Arial,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#222}
+ section{border:1px solid #bbb;border-radius:8px;padding:12px 16px;margin:16px 0}
+ h2{margin:0 0 8px;font-size:18px}
+ iframe{width:100%;border:1px dashed #888;border-radius:6px;background:#fafafa}
+ button{padding:6px 12px;margin:4px 0}
+ p{margin:6px 0}
+</style>
+</head>
+<body>
+<h1>C5.3 Frames, tabs and windows test page</h1>
+<p>Test page for Testdin feature C5.3. Nothing here is saved anywhere.</p>
+
+<section id="secA">
+  <h2>A. Control inside a frame</h2>
+  <iframe id="frameA" title="Form frame" height="130"></iframe>
+  <p id="frameResult">Frame saved: none</p>
+  <p id="frameCheck">Frame checkbox: unchecked</p>
+  <button id="topBtn" type="button">Top button</button>
+  <p id="topClicks">Top clicks: 0</p>
+</section>
+
+<section id="secB">
+  <h2>B. Pages that open in a new tab</h2>
+  <p><a id="lnk2" href="c53-tab2.html" target="_blank">Open second page</a></p>
+  <p><a id="lnk3" href="c53-tab3.html" target="_blank">Open third page</a></p>
+</section>
+
+<section id="secC">
+  <h2>C. Blank and slow frames</h2>
+  <p>Blank frame (stays empty):</p>
+  <iframe id="frameBlank" title="Blank frame" src="about:blank" height="60"></iframe>
+  <p>Slow frame (its button appears about 8 seconds after the page opens):</p>
+  <iframe id="frameSlow" title="Slow frame" height="70"></iframe>
+  <p id="slowResult">Slow frame clicked: no</p>
+  <button id="continueBtn" type="button">Continue</button>
+  <p id="continueResult">Continue clicked: no</p>
+</section>
+
+<script>
+ var frameHtml =
+  '<body style="font-family:Arial,sans-serif;margin:8px">' +
+  '<label>Frame name <input id="fname" placeholder="Frame name"></label> ' +
+  '<button id="fsave" type="button">Save in frame</button><br>' +
+  '<label><input type="checkbox" id="fcheck"> Subscribe in frame</label>' +
+  '<script>' +
+  'document.getElementById("fsave").onclick=function(){parent.document.getElementById("frameResult").textContent="Frame saved: "+document.getElementById("fname").value;};' +
+  'document.getElementById("fcheck").onchange=function(){parent.document.getElementById("frameCheck").textContent="Frame checkbox: "+(this.checked?"checked":"unchecked");};' +
+  '<\/script></body>';
+ document.getElementById('frameA').srcdoc = frameHtml;
+
+ var n = 0;
+ document.getElementById('topBtn').onclick = function(){ n++; document.getElementById('topClicks').textContent = 'Top clicks: ' + n; };
+ document.getElementById('continueBtn').onclick = function(){ document.getElementById('continueResult').textContent = 'Continue clicked: yes'; };
+
+ setTimeout(function(){
+  document.getElementById('frameSlow').srcdoc =
+   '<body style="font-family:Arial,sans-serif;margin:8px"><button id="sbtn" type="button">Slow frame button</button>' +
+   '<script>document.getElementById("sbtn").onclick=function(){parent.document.getElementById("slowResult").textContent="Slow frame clicked: yes";};<\/script></body>';
+ }, 8000);
+</script>
+</body>
+</html>

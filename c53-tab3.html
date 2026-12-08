@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C5.3 Third tab</title>
+<style>body{font-family:Arial,sans-serif;max-width:560px;margin:24px auto;padding:0 16px}button{padding:6px 12px}</style>
+</head>
+<body>
+<h1>Third tab page</h1>
+<p>Opened from the C5.3 test page.</p>
+<button id="act" type="button">Third tab action</button>
+<p id="res">Third tab clicked: no</p>
+<script>
+ document.getElementById('act').onclick = function(){ document.getElementById('res').textContent = 'Third tab clicked: yes'; };
+</script>
+</body>
+</html>
