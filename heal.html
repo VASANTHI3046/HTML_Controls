@@ -15,21 +15,25 @@ input,select{padding:5px;font-size:14px}
 a{display:inline-block;margin-top:6px}
 </style></head><body>
 <h1>Self-heal Test Page</h1>
-<p class="ver">Page version: 1</p>
+<p class="ver">Page version: 2</p>
 <div id="banner">Last action: none</div>
 <div class="grid">
 
 <section id="secA"><h2>Section A: Buttons</h2>
-<button id="btnSuccess" onclick="show('Last action: Success')">Success Button</button>
-<button id="btnDanger" onclick="show('Last action: Danger')">Danger Button</button>
-<button id="btnReset" onclick="show('Last action: Reset form')">Reset form</button>
+<!-- CHANGE 1 (rename): "Success Button" is now "Success Btn", same place, same id -->
+<button id="btnSuccess" onclick="show('Last action: Success')">Success Btn</button>
+<!-- CHANGE 2 (move): "Danger Button" moved from here to Section C -->
+<!-- CHANGE 6 (decoy): "Reset form" removed; a different button "Reset filters" added -->
+<button id="btnResetFilters" onclick="show('Last action: Reset filters')">Reset filters</button>
 </section>
 
 <section id="secB"><h2>Section B: Form</h2>
-<label for="nameField">Full name</label>
-<input id="nameField" type="text" placeholder="Enter full name">
+<!-- CHANGE 3 (field label): "Full name" is now "Your name", placeholder changed, same id -->
+<label for="nameField">Your name</label>
+<input id="nameField" type="text" placeholder="Type your name">
 <button id="btnSave" onclick="show('Saved name: '+document.getElementById('nameField').value)">Save name</button>
-<label for="countrySel">Country</label>
+<!-- CHANGE 4 (dropdown label): "Country" is now "Country / Region", options unchanged -->
+<label for="countrySel">Country / Region</label>
 <select id="countrySel" onchange="show('Selected country: '+this.value)">
 <option value="">Choose a country</option>
 <option value="India">India</option>
@@ -39,7 +43,9 @@ a{display:inline-block;margin-top:6px}
 </section>
 
 <section id="secC"><h2>Section C: Links</h2>
-<a id="lnkDetails" href="#" onclick="show('Details opened');return false">Open details</a>
+<!-- CHANGE 5 (delete): "Open details" link removed -->
+<p style="font-size:13px;color:#555">No links on this version.</p>
+<button id="btnDanger" onclick="show('Last action: Danger')">Danger Button</button>
 </section>
 
 </div>
