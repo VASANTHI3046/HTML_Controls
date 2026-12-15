@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-heal Test Page</title>
+<style>
+body{font-family:Arial,sans-serif;margin:16px;background:#fafafa;color:#222}
+h1{font-size:20px;margin:0 0 4px}
+.ver{font-size:12px;color:#555;margin:0 0 10px}
+#banner{background:#e6f4ea;border:1px solid #2e7d32;padding:8px 12px;margin-bottom:12px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+section{background:#fff;border:1px solid #ccc;padding:10px 12px;border-radius:6px}
+section h2{font-size:14px;margin:0 0 8px}
+button{margin:4px 6px 4px 0;padding:6px 12px;font-size:14px;cursor:pointer}
+label{display:block;font-size:13px;margin:6px 0 2px}
+input,select{padding:5px;font-size:14px}
+a{display:inline-block;margin-top:6px}
+</style></head><body>
+<h1>Self-heal Test Page</h1>
+<p class="ver">Page version: 1</p>
+<div id="banner">Last action: none</div>
+<div class="grid">
+
+<section id="secA"><h2>Section A: Buttons</h2>
+<button id="btnSuccess" onclick="show('Last action: Success')">Success Button</button>
+<button id="btnDanger" onclick="show('Last action: Danger')">Danger Button</button>
+<button id="btnReset" onclick="show('Last action: Reset form')">Reset form</button>
+</section>
+
+<section id="secB"><h2>Section B: Form</h2>
+<label for="nameField">Full name</label>
+<input id="nameField" type="text" placeholder="Enter full name">
+<button id="btnSave" onclick="show('Saved name: '+document.getElementById('nameField').value)">Save name</button>
+<label for="countrySel">Country</label>
+<select id="countrySel" onchange="show('Selected country: '+this.value)">
+<option value="">Choose a country</option>
+<option value="India">India</option>
+<option value="Japan">Japan</option>
+<option value="Brazil">Brazil</option>
+</select>
+</section>
+
+<section id="secC"><h2>Section C: Links</h2>
+<a id="lnkDetails" href="#" onclick="show('Details opened');return false">Open details</a>
+</section>
+
+</div>
+<script>
+function show(t){document.getElementById('banner').textContent=t;}
+</script></body></html>
