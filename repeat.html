@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repeat Click Test Page</title>
+<style>
+body{font-family:Arial,sans-serif;margin:16px;background:#fafafa;color:#222}
+h1{font-size:20px;margin:0 0 8px}
+#clicks{background:#e6f4ea;border:1px solid #2e7d32;padding:8px 12px;margin:0 0 14px;font-weight:bold}
+section{background:#fff;border:1px solid #ccc;border-radius:6px;padding:10px 12px;margin-bottom:12px;max-width:760px}
+h2{font-size:15px;margin:0 0 8px}
+.q{display:block;width:100%;text-align:left;background:#f1f1f1;border:1px solid #ccc;padding:10px;margin:0 0 4px;font-size:14px;cursor:pointer}
+.a{padding:8px 10px;margin:0 0 8px;font-size:14px}
+.b{padding:8px 14px;font-size:14px;margin-right:8px;cursor:pointer}
+</style></head><body>
+<h1>Repeat Click Test Page</h1>
+<p id="clicks">Clicks: feedback 0, order 0, slow 0</p>
+<section><h2>Frequently asked questions</h2>
+<button class="q" aria-expanded="false" data-c="feedback">How can I provide feedback?</button><div class="a" hidden>You can write to us at any time.</div>
+<button class="q" aria-expanded="false">What are your opening hours?</button><div class="a" hidden>We are open every day.</div>
+</section>
+<section><h2>Orders</h2>
+<button class="b" id="o">Place order</button><button class="b" id="s">Slow order</button>
+<p id="msg">No order yet.</p>
+</section>
+<script>
+var c={feedback:0,order:0,slow:0},$=function(i){return document.getElementById(i)};
+function show(){$('clicks').textContent='Clicks: feedback '+c.feedback+', order '+c.order+', slow '+c.slow}
+document.querySelectorAll('.q').forEach(function(q){q.addEventListener('click',function(){
+ var a=q.nextElementSibling;a.hidden=!a.hidden;q.setAttribute('aria-expanded',String(!a.hidden));
+ if(q.dataset.c){c.feedback++;show()}})});
+$('o').addEventListener('click',function(){c.order++;show();$('msg').textContent='Order received.'});
+$('s').addEventListener('click',function(){setTimeout(function(){c.slow++;show();$('msg').textContent='Slow order received.'},4000)});
+</script></body></html>
