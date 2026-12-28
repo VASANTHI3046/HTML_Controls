@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navigation Test Page</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#fafafa;color:#222}
+header{background:#17324d;color:#fff;padding:12px 16px}
+#logo{background:#fff;color:#17324d;font-weight:bold;font-size:16px;border:0;border-radius:4px;padding:6px 12px;text-decoration:none}
+main{padding:16px}
+#clicks,#moves{background:#e6f4ea;border:1px solid #2e7d32;padding:8px 12px;margin:0 0 10px;font-size:14px}
+.gap{height:900px;border-left:3px dashed #ccc;margin:16px 0;padding-left:12px;color:#777;font-size:13px}
+footer{background:#eee;padding:16px}
+footer a{margin-right:24px}
+</style></head><body>
+<header><a id="logo" href="nav.html" data-c="logo">Site logo</a></header>
+<main>
+<h1 id="h"></h1>
+<p id="clicks"></p>
+<p id="moves"></p>
+<p id="text"></p>
+<div class="gap">Empty space, so that the footer needs a scroll.</div>
+</main>
+<footer><a href="nav.html?page=contact" data-c="contact">Contact Us</a><a href="nav.html?page=faqs" data-c="faq">FAQs</a></footer>
+<script>
+var P={contact:['Contact Us page','How can we help you?'],faqs:['FAQs page','Frequently asked questions'],home:['Home page','Welcome to the navigation test page.']};
+var k=new URLSearchParams(location.search).get('page');if(!P[k])k='home';
+function get(){try{return JSON.parse(sessionStorage.getItem('nav'))||null}catch(e){return null}}
+function put(s){try{sessionStorage.setItem('nav',JSON.stringify(s))}catch(e){}}
+function show(){
+  var s=get()||{c:{logo:0,contact:0,faq:0},m:[],i:-1},how;
+  var st=history.state;
+  if(st&&typeof st.i==='number'){how=st.i<s.i?'Back':st.i>s.i?'Forward':'Reload';s.i=st.i;}
+  else{how=s.m.length?(s.last||'opened by address'):'opened';s.i=s.i+1;history.replaceState({i:s.i},'');}
+  s.last=null;
+  s.m.push(P[k][0].replace(' page','')+' ('+how+')');put(s);
+  document.getElementById('h').textContent=P[k][0];
+  document.getElementById('text').textContent=P[k][1];
+  document.getElementById('clicks').textContent='Clicks: logo '+s.c.logo+', contact '+s.c.contact+', faq '+s.c.faq;
+  document.getElementById('moves').textContent='Moves: '+s.m.join(' > ');
+}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-c]');if(!a)return;
+  var s=get();if(!s)return;s.c[a.dataset.c]++;s.last=a.dataset.c+' link';put(s);});
+window.addEventListener('pageshow',show);
+</script></body></html>
