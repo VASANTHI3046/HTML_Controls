@@ -9,9 +9,9 @@
 <button data-k="submit">Submit request</button><div class="m" id="submit"></div>
 <button data-k="pay">Pay now</button><div class="m" id="pay"></div>
 <button data-k="delete">Delete item</button><div class="m" id="delete"></div>
-<footer>Version 1. Clicks: <span id="n"></span></footer>
+<footer>Version 2. Clicks: <span id="n"></span></footer>
 <script>
-var VERSION=1,c={refresh:0,details:0,submit:0,pay:0,delete:0};
+var VERSION=2,c={refresh:0,details:0,submit:0,pay:0,delete:0};
 var M={refresh:'List refreshed',details:'Details are open',submit:'Request submitted',pay:'Payment done',delete:'Item deleted'};
 function n(){document.getElementById('n').textContent=Object.keys(c).map(function(k){return k+' '+c[k]}).join(', ')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k;c[k]++;n();
