@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request Practice Page</title>
+<style>body{font-family:Arial,sans-serif;margin:24px;color:#222}button{display:block;margin:10px 0 4px;padding:8px 14px;font-size:15px}
+.m{min-height:20px;color:#1b5e20;font-size:14px}footer{margin-top:28px;color:#666;font-size:13px}</style></head><body>
+<h1>Request practice page</h1>
+<button data-k="refresh">Refresh list</button><div class="m" id="refresh"></div>
+<button data-k="details">Show details</button><div class="m" id="details"></div>
+<button data-k="submit">Submit request</button><div class="m" id="submit"></div>
+<button data-k="pay">Pay now</button><div class="m" id="pay"></div>
+<button data-k="delete">Delete item</button><div class="m" id="delete"></div>
+<footer>Version 1. Clicks: <span id="n"></span></footer>
+<script>
+var VERSION=1,c={refresh:0,details:0,submit:0,pay:0,delete:0};
+var M={refresh:'List refreshed',details:'Details are open',submit:'Request submitted',pay:'Payment done',delete:'Item deleted'};
+function n(){document.getElementById('n').textContent=Object.keys(c).map(function(k){return k+' '+c[k]}).join(', ')}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.dataset.k;c[k]++;n();
+  var t=M[k];
+  if(VERSION===2){if(k==='details')t='The full details are listed here';else if(c[k]<2)t='';}
+  document.getElementById(k).textContent=t;});
+n();
+</script></body></html>
