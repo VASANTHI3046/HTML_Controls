@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orders Practice Page</title>
+<style>
+body{font-family:Arial,sans-serif;margin:24px;color:#222;max-width:900px}
+h1{font-size:24px;margin:0 0 12px}
+fieldset{border:1px solid #bbb;padding:10px 14px;margin:0 0 14px}
+fieldset button[aria-pressed=true]{background:#1b3a6b;color:#fff}
+button{padding:8px 14px;font-size:15px}
+.r{display:grid;grid-template-columns:190px 1fr 200px;align-items:center;border-top:1px solid #ddd;padding:10px 0;min-height:40px}
+.m{color:#1b5e20;font-size:15px}
+.k{display:flex;gap:4px;flex-wrap:wrap}.k i{width:14px;height:14px;background:#c2410c}
+</style></head><body>
+<h1>Orders practice page</h1>
+<fieldset><legend>Page type</legend>
+<button data-t="normal" aria-pressed="false">Normal page</button>
+<button data-t="slow" aria-pressed="false">Slow page</button>
+<button data-t="quiet" aria-pressed="false">Quiet page</button>
+</fieldset>
+<div id="rows"></div>
+<script>
+// Practice page. Nothing is bought, booked, sent or removed.
+// Normal: message at once. Slow: message after 12 seconds. Quiet: no message.
+// One orange square is added for every click.
+var A=[['order','Place order','Your order is placed'],['book','Confirm booking','Your booking is confirmed'],['remove','Remove card','Your card is removed'],['send','Send money','Your money is sent'],['cancel','Cancel subscription','Your subscription is cancelled']];
+var type='normal';
+document.getElementById('rows').innerHTML=A.map(function(a){return'<div class="r"><span><button data-k="'+a[0]+'">'+a[1]+'</button></span><span class="m" role="status" id="m-'+a[0]+'"></span><span class="k" aria-hidden="true" id="k-'+a[0]+'"></span></div>'}).join('');
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-t]'),b=e.target.closest('[data-k]');
+  if(t){type=t.dataset.t;document.querySelectorAll('[data-t]').forEach(function(x){x.setAttribute('aria-pressed',x===t)})}
+  if(b){var k=b.dataset.k,m=A.filter(function(a){return a[0]===k})[0][2],o=document.getElementById('m-'+k);
+    document.getElementById('k-'+k).appendChild(document.createElement('i'));
+    if(type==='normal')o.textContent=m;
+    if(type==='slow')setTimeout(function(){o.textContent=m},12000);}
+});
+</script></body></html>
